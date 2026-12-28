@@ -11,6 +11,14 @@ Map::Map(int y, int x) {
 		map_[i] = new int[col_];
 }
 
+Map::Map(Map& map, bool copyValue) : Map(map.getRow(), map.getCol()) {
+	if (copyValue) {
+		for (int i = 0; i < map.getRow(); ++i)
+			for (int j = 0; j < map.getCol(); ++j)
+				map_[i][j] = map[i][j];
+	}
+}
+
  Map::~Map() {
 	 if (map_ != nullptr) {
 		 for (int i = 0; i < row_; ++i)

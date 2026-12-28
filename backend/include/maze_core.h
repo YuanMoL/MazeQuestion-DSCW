@@ -11,11 +11,12 @@ struct Point {
 struct Map {
 public:
 	Map(int y, int x);
+	Map(Map& map, bool copyValue);
 	~Map();
 
-	const int* operator[](unsigned int index) const;
-	int getRow(void) const;
-	int getCol(void) const;
+	int* const operator[](unsigned int index);
+	int getRow(void);
+	int getCol(void);
 private:
 	int** map_ = nullptr;
 	int row_ = 0;
@@ -23,7 +24,7 @@ private:
 };
 
 // 寻路算法函数类型
-typedef std::vector<Point> Pathfinding(const Map& map, Point pBegin, Point pEnd);
+typedef std::vector<Point> Pathfinding(Map& map, Point pBegin, Point pEnd);
 
 // 迷宫地图类
 class Maze {
@@ -43,4 +44,6 @@ public:
 	std::vector<Point> findPath(Point pBegin, Point pEnd, Pathfinding find);
 };
 
-Pathfinding Astar;
+Pathfinding regularDFS;
+Pathfinding regularBFS;
+Pathfinding regularAstar;
