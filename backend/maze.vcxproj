@@ -22,6 +22,7 @@
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\map.cpp" />
     <ClCompile Include="src\maze_core.cpp" />
+    <ClCompile Include="src\point.cpp" />
     <ClCompile Include="src\regular_pathfinding.cpp" />
   </ItemGroup>
   <ItemGroup>

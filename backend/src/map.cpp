@@ -27,14 +27,24 @@ Map::Map(Map& map, bool copyValue) : Map(map.getRow(), map.getCol()) {
 	 }
  }
 
- const int* Map::operator[](unsigned int index) const {
+int* const Map::operator[](unsigned int index) {
 	 return map_[index];
- }
+}
 
- int Map::getRow(void) const {
+int& const Map::operator[](Point point) {
+	return map_[point.y][point.x];
+}
+
+ int Map::getRow(void) {
 	 return row_;
  }
 
- int Map::getCol(void) const {
+ int Map::getCol(void) {
 	 return col_;
+ }
+
+ void Map::clear() {
+	 for (int i = 0; i < row_; ++i)
+		 for (int j = 0; j < col_; ++j)
+			 map_[i][j] = 0;
  }

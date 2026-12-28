@@ -2,9 +2,17 @@
 #include <vector>
 #include <memory>
 
+// 坐标点结构体
 struct Point {
-	int x;
 	int y;
+	int x;
+
+	Point& operator=(const Point& right);
+
+	Point operator+(const Point& right);
+	Point operator-(const Point& right);
+
+	bool operator==(const Point& right);
 };
 
 //  地图 RAII 类
@@ -15,8 +23,11 @@ public:
 	~Map();
 
 	int* const operator[](unsigned int index);
+	int& const operator[](Point point);
 	int getRow(void);
 	int getCol(void);
+
+	void clear();
 private:
 	int** map_ = nullptr;
 	int row_ = 0;
