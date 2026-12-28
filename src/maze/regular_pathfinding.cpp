@@ -1,4 +1,4 @@
-#include <maze_core.h>
+#include <maze/maze_core.h>
 #include <queue>
 #include <algorithm>
 

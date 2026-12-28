@@ -1,4 +1,4 @@
-#include <maze_core.h>
+#include <maze/maze_core.h>
 
 Point Point::operator+(const Point& right) const {
 	return { y + right.y,x + right.x };

@@ -1,4 +1,4 @@
-#include <maze_core.h>
+#include <maze/maze_core.h>
 
 Maze::Maze(int y, int x) : map_(std::make_unique<Map>(y, x)) {
 

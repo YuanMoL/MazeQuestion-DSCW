@@ -1,4 +1,4 @@
-#include <maze_core.h>
+#include <maze/maze_core.h>
 
 Map::Map(int y, int x) {
 	row_ = y;
