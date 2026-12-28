@@ -1,10 +1,10 @@
 #include <maze_core.h>
 
-Point Point::operator+(const Point& right) {
+Point Point::operator+(const Point& right) const {
 	return { y + right.y,x + right.x };
 }
 
-Point Point::operator-(const Point& right) {
+Point Point::operator-(const Point& right) const {
 	return { y - right.y,x - right.x };
 }
 
@@ -14,6 +14,6 @@ Point& Point::operator=(const Point& right) {
 	return *this;
 }
 
-bool Point::operator==(const Point& right) {
+bool Point::operator==(const Point& right) const {
 	return y == right.y && x == right.x;
 }

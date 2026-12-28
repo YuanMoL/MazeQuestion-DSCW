@@ -9,16 +9,16 @@ struct Point {
 
 	Point& operator=(const Point& right);
 
-	Point operator+(const Point& right);
-	Point operator-(const Point& right);
+	Point operator+(const Point& right) const;
+	Point operator-(const Point& right) const;
 
-	bool operator==(const Point& right);
+	bool operator==(const Point& right) const;
 };
 
 //  地图 RAII 类
 struct Map {
 public:
-	Map(int y, int x);
+	Map(int row, int col);
 	Map(Map& map, bool copyValue);
 	~Map();
 
@@ -44,6 +44,7 @@ public:
 	~Maze();
 
 	void setPoint(int y, int x, int type);
+	void setPoint(Point point, int type);
 	void resize(int y, int x);
 protected:
 	std::unique_ptr<Map> map_;
@@ -52,6 +53,8 @@ protected:
 // 常规迷宫类
 class RegularMaze : public Maze {
 public:
+	RegularMaze(int y, int x);
+
 	std::vector<Point> findPath(Point pBegin, Point pEnd, Pathfinding find);
 };
 

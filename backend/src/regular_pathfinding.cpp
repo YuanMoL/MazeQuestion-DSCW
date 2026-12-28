@@ -1,5 +1,5 @@
 #include <maze_core.h>
-#include <stack>
+#include <queue>
 
 bool rdfs(Map& map, Map& book, Point pNow, Point pEnd, std::vector<Point>& path) {
 	static const Point dp[] = { { 0,1 },{ 1,0 },{ 0,-1 },{ -1,0 } };
@@ -44,21 +44,22 @@ std::vector<Point> regularDFS(Map& map, Point pBegin, Point pEnd) {
 }
 
 std::vector<Point> regularBFS(Map& map, Point pBegin, Point pEnd) {
-	std::stack<Point> stack;
+	std::queue<Point> q;
 
 	Map book(map, false);
 	book.clear();
-	book[pBegin.y][pBegin.x] = 1;
-	stack.push(pBegin);
+	book[pBegin] = 1;
+	q.push(pBegin);
 
 	bool get = false;
 	// BFS 寻路
-	while (!stack.empty()) {
+	while (!q.empty()) {
 		static const Point dp[] = { { 0,1 },{ 1,0 },{ 0,-1 },{ -1,0 } };
 
-		Point pNow = stack.top();
-		stack.pop();
+		Point pNow = q.front();
+		q.pop();
 		if (pNow == pEnd) {
+			get = true;
 			break;
 		}
 
@@ -67,7 +68,7 @@ std::vector<Point> regularBFS(Map& map, Point pBegin, Point pEnd) {
 			if (pNext.y >= 0 && pNext.y < map.getRow() && pNext.x >= 0 && pNext.x < map.getCol())
 				if (book[pNext] == 0 && map[pNext] == 0) {
 					book[pNext] = book[pNow] + 1;
-					stack.push(pNext);
+					q.push(pNext);
 				}
 		}
 	}
@@ -85,7 +86,7 @@ std::vector<Point> regularBFS(Map& map, Point pBegin, Point pEnd) {
 					if (book[pNext] == book[pNow] - 1) {
 						path.push_back(pNext);
 						pNow = pNext;
-						continue;
+						break;
 					}
 			}
 		}
