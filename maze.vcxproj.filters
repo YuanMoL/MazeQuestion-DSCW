@@ -45,12 +45,21 @@
     <ClCompile Include="src\gui\ui_sprite.cpp">
       <Filter>Source Files\GUI</Filter>
     </ClCompile>
+    <ClCompile Include="src\gui\ui_basic.cpp">
+      <Filter>Source Files\GUI</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\maze\maze_core.h">
       <Filter>Header Files\Maze</Filter>
     </ClInclude>
     <ClInclude Include="include\gui\ui_sprite.h">
+      <Filter>Header Files\GUI</Filter>
+    </ClInclude>
+    <ClInclude Include="include\gui\ui_control.h">
+      <Filter>Header Files\GUI</Filter>
+    </ClInclude>
+    <ClInclude Include="include\gui\ui_basic.h">
       <Filter>Header Files\GUI</Filter>
     </ClInclude>
   </ItemGroup>
