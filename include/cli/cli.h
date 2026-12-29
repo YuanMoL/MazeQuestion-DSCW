@@ -4,7 +4,7 @@
 #include <vector>
 
 
-void printOptionPage(const std::string title, const std::vector<std::string> options, const int posCursor);
+void printOptionPage(const std::string& title, const std::vector<std::string>& options, const int posCursor);
 
 void initCLI(void);
 

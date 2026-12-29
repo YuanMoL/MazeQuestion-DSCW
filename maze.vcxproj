@@ -20,6 +20,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\cli\cli.cpp" />
+    <ClCompile Include="src\cli\cli_operate.cpp" />
     <ClCompile Include="src\gui\ui_basic.cpp" />
     <ClCompile Include="src\gui\ui_sprite.cpp" />
     <ClCompile Include="src\main.cpp" />
@@ -30,6 +31,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\cli\cli.h" />
+    <ClInclude Include="include\cli\cli_operate.h" />
     <ClInclude Include="include\gui\ui_basic.h" />
     <ClInclude Include="include\gui\ui_control.h" />
     <ClInclude Include="include\gui\ui_sprite.h" />

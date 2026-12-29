@@ -66,6 +66,7 @@ std::string repeatString(const std::string& str, int n) {
 }
 
 void printTable(void) {
+	setCLICursor(0, 0);
 	std::string line = repeatString(signTable[0][1], (PAGE_COL - 2));
 	std::cout << signTable[0][0] << line << signTable[0][2] << '\n';
 
@@ -75,7 +76,7 @@ void printTable(void) {
 	std::cout << signTable[2][0] << line << signTable[2][2];
 }
 
-void printOptionPage(const std::string title, const std::vector<std::string> options, const int posCursor) {
+void printOptionPage(const std::string& title, const std::vector<std::string>& options, const int posCursor) {
 	printTable();
 
 	int rowTitle = PAGE_ROW / 6;

@@ -35,8 +35,8 @@ private:
 };
 
 // 寻路算法函数类型
-typedef std::vector<Point> Pathfinding(Map& map, Point pBegin, Point pEnd);
-typedef bool Traversing(Map& map, Point pBegin, Point pEnd, std::vector<std::vector<Point>>& paths);
+typedef std::vector<Point> (*Pathfinding)(Map& map, Point pBegin, Point pEnd);
+typedef bool (*Traversing)(Map& map, Point pBegin, Point pEnd, std::vector<std::vector<Point>>& paths);
 
 
 // 迷宫地图类
@@ -61,8 +61,8 @@ public:
 	bool findAllPath(Point pBegin, Point pEnd, Traversing traversing, std::vector<std::vector<Point>>& paths);
 };
 
-Pathfinding regularDFS_pf;
-Pathfinding regularBFS_pf;
-Pathfinding regularAstar_pf;
+std::vector<Point> regularDFS_pf(Map& map, Point pBegin, Point pEnd);
+std::vector<Point> regularBFS_pf(Map& map, Point pBegin, Point pEnd);
+std::vector<Point> regularAstar_pf(Map& map, Point pBegin, Point pEnd);
 
-Traversing regularDFS_tvs;
+bool regularDFS_tvs(Map& map, Point pBegin, Point pEnd, std::vector<std::vector<Point>>& paths);

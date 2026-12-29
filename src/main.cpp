@@ -1,12 +1,11 @@
 #include <iostream>
-#include <gui/ui_sprite.h>
-#include <cli/cli.h>
+#include <cli/cli_operate.h>
 #include <windows.h>
 
 int main(void) {
 	initCLI();
 
-	printOptionPage("迷宫问题", { "创建迷宫", "从文件导入迷宫", "帮助", "退出" }, 0);
+	loopPage("迷宫问题", { { "创建迷宫",nullptr },{ "从文件导入迷宫",nullptr },{ "帮助",nullptr },{ "退出",nullptr } });
 	
 	return 0;
 }
