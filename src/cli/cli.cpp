@@ -7,6 +7,8 @@ static const std::string signTable[3][3] = {
 	{ "╚","═","╝"}
 };
 
+static const std::string signCursor = "▶";
+
 const int PAGE_ROW = 24;
 const int PAGE_COL = 80;
 
@@ -73,7 +75,7 @@ void printTable(void) {
 	std::cout << signTable[2][0] << line << signTable[2][2];
 }
 
-void printOptionPage(const std::string title, const std::vector<std::string> options) {
+void printOptionPage(const std::string title, const std::vector<std::string> options, const int posCursor) {
 	printTable();
 
 	int rowTitle = PAGE_ROW / 6;
@@ -87,6 +89,12 @@ void printOptionPage(const std::string title, const std::vector<std::string> opt
 		int colOption = (PAGE_COL - dispWidth(options[i])) / 2;
 		setCLICursor(rowOptions + i, colOption);
 		std::cout << options[i];
+	}
+
+	if (posCursor < options.size()) {
+		int colOption = (PAGE_COL - dispWidth(options[posCursor])) / 2;
+		setCLICursor(rowOptions + posCursor, colOption - 2);
+		std::cout << signCursor;
 	}
 
 	setCLICursor(PAGE_ROW + 1, 0);
