@@ -54,6 +54,9 @@
     <ClCompile Include="src\gui\ui_basic.cpp">
       <Filter>Source Files\GUI</Filter>
     </ClCompile>
+    <ClCompile Include="src\cli\cli.cpp">
+      <Filter>Source Files\CLI</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\maze\maze_core.h">

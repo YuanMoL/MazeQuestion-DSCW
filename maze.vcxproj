@@ -19,6 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\cli\cli.cpp" />
     <ClCompile Include="src\gui\ui_basic.cpp" />
     <ClCompile Include="src\gui\ui_sprite.cpp" />
     <ClCompile Include="src\main.cpp" />
