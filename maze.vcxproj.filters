@@ -25,6 +25,12 @@
     <Filter Include="Source Files\GUI">
       <UniqueIdentifier>{acd00bef-73a5-4d36-8608-5b550c49fd33}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\CLI">
+      <UniqueIdentifier>{bf158986-c4ae-4d06-9980-dd7e6235fb1d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\CLI">
+      <UniqueIdentifier>{8dbdf882-b74a-4752-935c-e51fa83680ef}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\main.cpp">
@@ -61,6 +67,9 @@
     </ClInclude>
     <ClInclude Include="include\gui\ui_basic.h">
       <Filter>Header Files\GUI</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cli\cli.h">
+      <Filter>Header Files\CLI</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

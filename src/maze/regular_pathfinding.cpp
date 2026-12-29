@@ -2,7 +2,11 @@
 #include <queue>
 #include <algorithm>
 
-bool rdfs(Map& map, Map& book, Point pNow, Point pEnd, std::vector<Point>& path) {
+/*
+最短路算法
+*/
+
+bool rp_dfs(Map& map, Map& book, Point pNow, Point pEnd, std::vector<Point>& path) {
 	static const Point dp[] = { { 0,1 },{ 1,0 },{ 0,-1 },{ -1,0 } };
 
 	if (pNow == pEnd) {
@@ -13,9 +17,9 @@ bool rdfs(Map& map, Map& book, Point pNow, Point pEnd, std::vector<Point>& path)
 	for (int i = 0; i < 4; ++i) {
 		Point pNext = pNow + dp[i];
 		if (pNext.y >= 0 && pNext.y < map.getRow() && pNext.x >= 0 && pNext.x < map.getCol())
-			if (book[pNext] == 0 && map[pNext] == 0) {
+			if (map[pNext] == 0 && (book[pNext] == 0 || book[pNext] > book[pNow] + 1)) {
 				book[pNext] = book[pNext] + 1;
-				if (rdfs(map, book, pNext, pEnd, path)) {
+				if (rp_dfs(map, book, pNext, pEnd, path)) {
 					path.push_back(pNow);
 					return true;
 				}
@@ -25,14 +29,14 @@ bool rdfs(Map& map, Map& book, Point pNow, Point pEnd, std::vector<Point>& path)
 	return false;
 }
 
-std::vector<Point> regularDFS(Map& map, Point pBegin, Point pEnd) {
+std::vector<Point> regularDFS_pf(Map& map, Point pBegin, Point pEnd) {
 	Map book(map, false);
 	book.clear();
 	book[pBegin.y][pBegin.x] = 1;
 
 	// DFS 寻路
 	std::vector<Point> path;
-	if (rdfs(map, book, pBegin, pEnd, path)) {
+	if (rp_dfs(map, book, pBegin, pEnd, path)) {
 		for (int i = 0; i < path.size() / 2; ++i) {
 			Point tp;
 			tp = path[i];
@@ -44,7 +48,7 @@ std::vector<Point> regularDFS(Map& map, Point pBegin, Point pEnd) {
 	return path;
 }
 
-std::vector<Point> regularBFS(Map& map, Point pBegin, Point pEnd) {
+std::vector<Point> regularBFS_pf(Map& map, Point pBegin, Point pEnd) {
 	std::queue<Point> q;
 
 	Map book(map, false);
@@ -108,7 +112,7 @@ int mht(Point pDelta) {
 	return abs(pDelta.y) + abs(pDelta.x);
 }
 
-std::vector<Point> regularAstar(Map& map, Point pBegin, Point pEnd) {
+std::vector<Point> regularAstar_pf(Map& map, Point pBegin, Point pEnd) {
 	struct Compare {
 		bool operator()(const std::pair<int, Point>& a,
 			const std::pair<int, Point>& b) const {
@@ -181,4 +185,42 @@ std::vector<Point> regularAstar(Map& map, Point pBegin, Point pEnd) {
 	return path;
 
 	return {};
+}
+
+void rt_dfs(Map& map, Map& book, Point pNow, Point pEnd, std::vector<Point>& path, std::vector<std::vector<Point>>& paths) {
+	static const Point dp[] = { { 0,1 },{ 1,0 },{ 0,-1 },{ -1,0 } };
+	path.push_back(pNow);
+
+	if (pNow == pEnd) {
+		paths.push_back(path);
+	}
+	else {
+		for (int i = 0; i < 4; ++i) {
+			Point pNext = pNow + dp[i];
+			if (pNext.y >= 0 && pNext.y < map.getRow() && pNext.x >= 0 && pNext.x < map.getCol())
+				if (map[pNext] == 0 && book[pNext] == 0) {
+					book[pNext] = 1;
+					rt_dfs(map, book, pNext, pEnd, path, paths);
+					book[pNext] = 0;
+				}
+		}
+	}
+
+	path.pop_back();
+}
+
+/*
+路径遍历算法
+*/
+
+bool regularDFS_tvs(Map& map, Point pBegin, Point pEnd, std::vector<std::vector<Point>>& paths) {
+	Map book(map, false);
+	book.clear();
+	book[pBegin.y][pBegin.x] = 1;
+
+	// DFS 寻路
+	std::vector<Point> path;
+	rt_dfs(map, book, pBegin, pEnd, path, paths);
+
+	return paths.size() > 0;
 }

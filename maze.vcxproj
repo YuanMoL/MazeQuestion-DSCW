@@ -28,6 +28,7 @@
     <ClCompile Include="src\maze\regular_pathfinding.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="include\cli\cli.h" />
     <ClInclude Include="include\gui\ui_basic.h" />
     <ClInclude Include="include\gui\ui_control.h" />
     <ClInclude Include="include\gui\ui_sprite.h" />

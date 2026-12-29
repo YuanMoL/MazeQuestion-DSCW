@@ -22,10 +22,14 @@ void Maze::resize(int y, int x) {
 	map_ = std::make_unique<Map>(y, x);
 }
 
+RegularMaze::RegularMaze(int y, int x) : Maze(y, x) {
+
+}
+
 std::vector<Point> RegularMaze::findPath(Point pBegin, Point pEnd, Pathfinding find) {
 	return find(*map_, pBegin, pEnd);
 }
 
-RegularMaze::RegularMaze(int y, int x) : Maze(y, x) {
-
+bool RegularMaze::findAllPath(Point pBegin, Point pEnd, Traversing traversing, std::vector<std::vector<Point>>& paths) {
+	return traversing(*map_, pBegin, pEnd, paths);
 }

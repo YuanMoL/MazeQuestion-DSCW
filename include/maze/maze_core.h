@@ -36,6 +36,8 @@ private:
 
 // 寻路算法函数类型
 typedef std::vector<Point> Pathfinding(Map& map, Point pBegin, Point pEnd);
+typedef bool Traversing(Map& map, Point pBegin, Point pEnd, std::vector<std::vector<Point>>& paths);
+
 
 // 迷宫地图类
 class Maze {
@@ -56,8 +58,11 @@ public:
 	RegularMaze(int y, int x);
 
 	std::vector<Point> findPath(Point pBegin, Point pEnd, Pathfinding find);
+	bool findAllPath(Point pBegin, Point pEnd, Traversing traversing, std::vector<std::vector<Point>>& paths);
 };
 
-Pathfinding regularDFS;
-Pathfinding regularBFS;
-Pathfinding regularAstar;
+Pathfinding regularDFS_pf;
+Pathfinding regularBFS_pf;
+Pathfinding regularAstar_pf;
+
+Traversing regularDFS_tvs;
