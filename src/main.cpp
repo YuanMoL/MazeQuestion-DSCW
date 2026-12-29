@@ -1,11 +1,11 @@
 #include <iostream>
-#include <cli/cli_operate.h>
+#include <cli/cli_page.h>
 #include <windows.h>
 
 int main(void) {
 	initCLI();
 
-	loopPage("迷宫问题", { { "创建迷宫",nullptr },{ "从文件导入迷宫",nullptr },{ "帮助",nullptr },{ "退出",nullptr } });
+	pageMain();
 	
 	return 0;
 }

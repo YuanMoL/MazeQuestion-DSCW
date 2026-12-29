@@ -1,5 +1,5 @@
 #include <cli/cli.h>
-#include <windows.h>
+#include <Windows.h>
 
 static const std::string signTable[3][3] = {
 	{ "╔","═","╗"},
@@ -14,7 +14,7 @@ const int PAGE_COL = 80;
 
 static HANDLE hStd;
 
-void setCLICursor(SHORT row, SHORT col) {
+void setCLICursor(int row, int col) {
 	COORD pos = { col, row };
 	SetConsoleCursorPosition(hStd, pos);
 }
@@ -66,6 +66,7 @@ std::string repeatString(const std::string& str, int n) {
 }
 
 void printTable(void) {
+	clearCLI();
 	setCLICursor(0, 0);
 	std::string line = repeatString(signTable[0][1], (PAGE_COL - 2));
 	std::cout << signTable[0][0] << line << signTable[0][2] << '\n';
@@ -101,6 +102,14 @@ void printOptionPage(const std::string& title, const std::vector<std::string>& o
 	setCLICursor(PAGE_ROW + 1, 0);
 }
 
-void CLI_main(void) {
+void clearCLI(void) {
+	CONSOLE_SCREEN_BUFFER_INFO info;
+	GetConsoleScreenBufferInfo(hStd, &info);
 
+	DWORD size = info.dwSize.X * info.dwSize.Y;
+	DWORD written;
+
+	FillConsoleOutputCharacter(hStd, ' ', size, { 0, 0 }, &written);
+	FillConsoleOutputAttribute(hStd, info.wAttributes, size, { 0, 0 }, &written);
+	SetConsoleCursorPosition(hStd, { 0, 0 });
 }

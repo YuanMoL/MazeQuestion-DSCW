@@ -1,7 +1,6 @@
 #pragma once
 
 #include <cli/cli.h>
-#include <functional>
 
 typedef void (*Callback)(void);
 

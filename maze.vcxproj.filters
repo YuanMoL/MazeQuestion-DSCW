@@ -60,6 +60,9 @@
     <ClCompile Include="src\cli\cli_operate.cpp">
       <Filter>Source Files\CLI</Filter>
     </ClCompile>
+    <ClCompile Include="src\cli\cli_page.cpp">
+      <Filter>Source Files\CLI</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\maze\maze_core.h">
@@ -78,7 +81,10 @@
       <Filter>Header Files\CLI</Filter>
     </ClInclude>
     <ClInclude Include="include\cli\cli_operate.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\CLI</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cli\cli_page.h">
+      <Filter>Header Files\CLI</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
