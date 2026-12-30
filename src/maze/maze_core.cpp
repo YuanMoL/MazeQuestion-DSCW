@@ -22,6 +22,10 @@ void Maze::resize(int y, int x) {
 	map_ = std::make_unique<Map>(y, x);
 }
 
+Map* Maze::getMap(void) {
+	return map_.get();
+}
+
 RegularMaze::RegularMaze(int y, int x) : Maze(y, x) {
 
 }

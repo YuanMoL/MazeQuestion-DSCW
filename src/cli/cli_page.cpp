@@ -1,12 +1,11 @@
 #include <cli/cli_page.h>
 #include <cli/cli_operate.h>
+#include <cli/cli_pathfinding.h>
 
 #include <Windows.h>
 #include <conio.h>
 
 #include <fstream>
-
-#include <maze/maze_core.h>
 
 std::unique_ptr<RegularMaze> mazeNow;
 std::unique_ptr<Point> ppBeg;
@@ -19,7 +18,7 @@ void cbTraversing(void) {
 	mazeNow->findAllPath(*ppBeg, *ppEnd, regularDFS_tvs, paths);
 
 	if (paths.size()) {
-		std::cout << "已找到 " << paths.size() << " 条路径！\n";
+		std::cout << "已找到 " << paths.size() << " 条无环路径！\n";
 		for (const auto& p : paths) {
 			std::cout << "(" << p[0].y << "," << p[0].x << ")";
 			for (int i = 1; i < p.size(); ++i)
@@ -36,7 +35,7 @@ void cbTraversing(void) {
 }
 
 void cbPathfinding(void) {
-	loopPage("想看哪种最短路算法？", { { "记忆化 DFS 深搜最短路算法",nullptr },{ "记忆化 BFS 宽搜最短路算法", nullptr },{ "A* 最短路算法", nullptr } });
+	loopPage("想看哪种最短路算法？", { { "记忆化 DFS 深搜最短路算法",cbDFS },{ "记忆化 BFS 广搜最短路算法", cbBFS },{ "A* 最短路算法", cbAstar } });
 }
 
 void cbCreateMaze(void) {
@@ -96,8 +95,8 @@ void cbCreateMaze(void) {
 	ppEnd = std::make_unique<Point>();
 	if (ctn) {
 		if (std::cin >> ppBeg->y >> ppBeg->x >> ppEnd->y >> ppEnd->x) {
-			if (!(ppBeg->between(-1, m, -1, n) && ppEnd->between(-1, m, -1, n))) {
-				std::cout << "起点或终点坐标值超出迷宫！\n";
+			if (!(ppBeg->between(-1, m, -1, n) && ppEnd->between(-1, m, -1, n) && (*mazeNow->getMap())[*ppBeg] == 0 && (*mazeNow->getMap())[*ppEnd] == 0)) {
+				std::cout << "起点或终点坐标值超出迷宫！或者起点或终点在墙里！\n";
 				ctn = false;
 			}
 		}
@@ -185,8 +184,8 @@ void cbFromFile(void) {
 		Point pBeg, pEnd;
 		if (ctn) {
 			if (file >> pBeg.y >> pBeg.x >> pEnd.y >> pEnd.x) {
-				if (!pBeg.between(-1, m, -1, n)) {
-					std::cout << "起点、终点坐标值超出迷宫！\n";
+				if (!(pBeg.between(-1, m, -1, n) && pEnd.between(-1, m, -1, n) && (*mazeNow->getMap())[pBeg] == 0 && (*mazeNow->getMap())[pEnd] == 0)) {
+					std::cout << "起点或终点坐标值超出迷宫！或者起点或终点在墙里！\n";
 					ctn = false;
 				}
 			}
@@ -205,6 +204,7 @@ void cbFromFile(void) {
 		if (ctn) {
 			file.open("answer.out", std::ios::out);
 
+			std::cout << "路径搜索中，请稍等...\n";
 			std::vector<Point> path = maze.findPath(pBeg, pEnd, regularAstar_pf);
 			if (path.size()) {
 				file << path.size() - 1 << '\n';

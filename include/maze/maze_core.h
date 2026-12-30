@@ -50,6 +50,8 @@ public:
 	void setPoint(int y, int x, int type);
 	void setPoint(Point point, int type);
 	void resize(int y, int x);
+
+	Map* getMap(void);
 protected:
 	std::unique_ptr<Map> map_;
 };
