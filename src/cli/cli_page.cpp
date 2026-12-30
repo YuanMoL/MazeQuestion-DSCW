@@ -8,20 +8,43 @@
 
 #include <maze/maze_core.h>
 
-void cbTraverse(void) {
-	
+std::unique_ptr<RegularMaze> mazeNow;
+std::unique_ptr<Point> ppBeg;
+std::unique_ptr<Point> ppEnd;
+
+void cbTraversing(void) {
+	clearCLI();
+
+	std::vector<std::vector<Point>> paths;
+	mazeNow->findAllPath(*ppBeg, *ppEnd, regularDFS_tvs, paths);
+
+	if (paths.size()) {
+		std::cout << "已找到 " << paths.size() << " 条路径！\n";
+		for (const auto& p : paths) {
+			std::cout << "(" << p[0].y << "," << p[0].x << ")";
+			for (int i = 1; i < p.size(); ++i)
+				std::cout << " -> " << "(" << p[i].y << "," << p[i].x << ")";
+			std::cout << '\n';
+		}
+	}
+	else {
+		std::cout << "找不到从指定起点到终点的路径！\n";
+	}
+
+	std::cout << "按下回车键或ESC键退出...";
+	waitEscape();
 }
 
 void cbPathfinding(void) {
-	
+	loopPage("想看哪种最短路算法？", { { "记忆化 DFS 深搜最短路算法",nullptr },{ "记忆化 BFS 宽搜最短路算法", nullptr },{ "A* 最短路算法", nullptr } });
 }
 
 void cbCreateMaze(void) {
 	clearCLI();
 
-	std::cout << R"(直接在命令行按照规定格式输入迷宫，本处会对迷宫进行遍历、最短路查找。
+	std::cout << R"(直接在命令行按照规定格式输入迷宫，本处会对迷宫进行无环路径查找、最短路查找。
 输入格式：
-第 1 行，输入两个整数 m、n，
+第 1 行，输入两个正整数 m、n，
 第 2 行到第 1 + m 行，每行 n 个 0/1 的元素，组成一个 m × n 的 01 矩阵，作为迷宫地图
 第 2 + m 行，输入四个整数 y_1、x_1、y_2、x_2，并且 0 < y_1、y_2 < m, 0 < x_1、x_2 < m
 内容示例：
@@ -41,31 +64,40 @@ void cbCreateMaze(void) {
 	flushCLIOutput();
 
 	int m, n;
-	if (!(std::cin >> m >> n)) {
+	if (std::cin >> m >> n) {
+		if (!(m > 0 && n > 0)) {
+			std::cout << "输入第 1 行数据范围错误！必须为两个正整数！\n";
+			ctn = false;
+		}
+	}
+	else {
 		std::cout << "输入第 1 行格式错误！必须为两个整数！\n";
 		ctn = false;
 	}
 
-	RegularMaze maze(m, n);
-	char c;
-	bool nor = ctn;
-	for (int i = 0; i < m && nor; ++i)
-		for (int j = 0; j < n && nor; ++j)
-			if (std::cin >> c) {
-				if (c == '1') maze.setPoint({ i,j }, 1);
-				else if (c == '0') maze.setPoint({ i,j }, 0);
-				else {
-					nor = false;
-					std::cout << "迷宫地图出现不符合规范的写法！\n";
-					ctn = false;
-				}
-			}
-
-	Point pBeg, pEnd;
 	if (ctn) {
-		if (std::cin >> pBeg.y >> pBeg.x >> pEnd.y >> pEnd.x) {
-			if (!pBeg.between(-1, m, -1, n)) {
-				std::cout << "起点、终点坐标值超出迷宫！\n";
+		mazeNow = std::make_unique<RegularMaze>(m, n);
+		char c;
+		bool nor = ctn;
+		for (int i = 0; i < m && nor; ++i)
+			for (int j = 0; j < n && nor; ++j)
+				if (std::cin >> c) {
+					if (c == '1') mazeNow->setPoint({ i,j }, 1);
+					else if (c == '0') mazeNow->setPoint({ i,j }, 0);
+					else {
+						nor = false;
+						std::cout << "迷宫地图出现不符合规范的写法！\n";
+						ctn = false;
+					}
+				}
+	}
+
+	ppBeg = std::make_unique<Point>();
+	ppEnd = std::make_unique<Point>();
+	if (ctn) {
+		if (std::cin >> ppBeg->y >> ppBeg->x >> ppEnd->y >> ppEnd->x) {
+			if (!(ppBeg->between(-1, m, -1, n) && ppEnd->between(-1, m, -1, n))) {
+				std::cout << "起点或终点坐标值超出迷宫！\n";
 				ctn = false;
 			}
 		}
@@ -76,23 +108,16 @@ void cbCreateMaze(void) {
 	}
 
 	if (ctn) {
-		loopPage("选择查看哪种结果？", { { "全路径遍历",cbTraverse },{ "最短路查找", cbPathfinding } });
+		loopPage("选择查看哪种结果？", { { "全路径遍历",cbTraversing },{ "最短路查找", cbPathfinding } });
 	}
 	else {
 		std::cout << "按下回车键或ESC键退出...";
-		bool alive = true;
-		while (alive) {
-			if (_kbhit()) {
-				int c = _getch();
-				switch (c) {
-				case VK_RETURN:
-				case VK_ESCAPE:
-					alive = false;
-					break;
-				}
-			}
-		}
+		waitEscape();
 	}
+
+	mazeNow.reset();
+	ppBeg.reset();
+	ppEnd.reset();
 }
 
 void cbFromFile(void) {
@@ -100,7 +125,7 @@ void cbFromFile(void) {
 	
 	std::cout << R"(文件输入的迷宫可能会过大，故不进行遍历，只进行最短路查找。
 输入格式：
-第 1 行，输入两个整数 m、n，
+第 1 行，输入两个正整数 m、n，
 第 2 行到第 1 + m 行，每行 n 个 0/1 的元素，组成一个 m × n 的 01 矩阵，作为迷宫地图
 第 2 + m 行，输入四个整数 y_1、x_1、y_2、x_2，并且 0 < y_1、y_2 < m, 0 < x_1、x_2 < m
 内容示例：
@@ -197,18 +222,7 @@ void cbFromFile(void) {
 	else std::cout << "文件打开失败！\n";
 	
 	std::cout << "按下回车键或ESC键退出...";
-	bool alive = true;
-	while (alive) {
-		if (_kbhit()) {
-			int c = _getch();
-			switch (c) {
-			case VK_RETURN:
-			case VK_ESCAPE:
-				alive = false;
-				break;
-			}
-		}
-	}
+	waitEscape();
 }
 
 void cbHelp(void) {
@@ -233,17 +247,7 @@ void cbHelp(void) {
 		std::cout << body[i];
 	}
 
-	bool alive = true;
-	while (alive) {
-		if (_kbhit()) {
-			int c = _getch();
-			switch (c) {
-			case VK_ESCAPE:
-				alive = false;
-				break;
-			}
-		}
-	}
+	waitEscape();
 }
 
 void cbExit(void) {

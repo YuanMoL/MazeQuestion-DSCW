@@ -43,3 +43,18 @@ void loopPage(const std::string& title, const std::vector<std::pair<std::string,
 		}
 	}
 }
+
+void waitEscape(void) {
+	bool alive = true;
+	while (alive) {
+		if (_kbhit()) {
+			int c = _getch();
+			switch (c) {
+			case VK_RETURN:
+			case VK_ESCAPE:
+				alive = false;
+				break;
+			}
+		}
+	}
+}
