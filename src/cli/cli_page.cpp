@@ -8,6 +8,93 @@
 
 #include <maze/maze_core.h>
 
+void cbTraverse(void) {
+	
+}
+
+void cbPathfinding(void) {
+	
+}
+
+void cbCreateMaze(void) {
+	clearCLI();
+
+	std::cout << R"(直接在命令行按照规定格式输入迷宫，本处会对迷宫进行遍历、最短路查找。
+输入格式：
+第 1 行，输入两个整数 m、n，
+第 2 行到第 1 + m 行，每行 n 个 0/1 的元素，组成一个 m × n 的 01 矩阵，作为迷宫地图
+第 2 + m 行，输入四个整数 y_1、x_1、y_2、x_2，并且 0 < y_1、y_2 < m, 0 < x_1、x_2 < m
+内容示例：
+5 7
+0011000
+1001101
+0010000
+0100110
+0001110
+0 1 2 6
+
+请输入：
+)";
+
+	bool ctn = true;
+
+	flushCLIOutput();
+
+	int m, n;
+	if (!(std::cin >> m >> n)) {
+		std::cout << "输入第 1 行格式错误！必须为两个整数！\n";
+		ctn = false;
+	}
+
+	RegularMaze maze(m, n);
+	char c;
+	bool nor = ctn;
+	for (int i = 0; i < m && nor; ++i)
+		for (int j = 0; j < n && nor; ++j)
+			if (std::cin >> c) {
+				if (c == '1') maze.setPoint({ i,j }, 1);
+				else if (c == '0') maze.setPoint({ i,j }, 0);
+				else {
+					nor = false;
+					std::cout << "迷宫地图出现不符合规范的写法！\n";
+					ctn = false;
+				}
+			}
+
+	Point pBeg, pEnd;
+	if (ctn) {
+		if (std::cin >> pBeg.y >> pBeg.x >> pEnd.y >> pEnd.x) {
+			if (!pBeg.between(-1, m, -1, n)) {
+				std::cout << "起点、终点坐标值超出迷宫！\n";
+				ctn = false;
+			}
+		}
+		else {
+			std::cout << "输入第 " << 2 + m << " 行格式错误！必须为四个整数！\n";
+			ctn = false;
+		}
+	}
+
+	if (ctn) {
+		loopPage("选择查看哪种结果？", { { "全路径遍历",cbTraverse },{ "最短路查找", cbPathfinding } });
+	}
+	else {
+		std::cout << "按下回车键或ESC键退出...";
+		bool alive = true;
+		while (alive) {
+			if (_kbhit()) {
+				int c = _getch();
+				switch (c) {
+				case VK_RETURN:
+				case VK_ESCAPE:
+					alive = false;
+					break;
+				}
+			}
+		}
+	}
+}
+
 void cbFromFile(void) {
 	clearCLI();
 	
@@ -78,8 +165,16 @@ void cbFromFile(void) {
 					ctn = false;
 				}
 			}
+			else if (file.eof()) {
+				std::cout << "迷宫地图缺失！\n";
+				ctn = false;
+			}
+			else {
+				std::cout << "输入文件第 " << 2 + m << " 行格式错误！必须为四个整数！\n";
+				ctn = false;
+			}
 		}
-		else std::cout << "输入文件第 " << 2 + m << " 行格式错误！必须为四个整数！\n";
+		
 		file.close();
 		
 		if (ctn) {
@@ -167,5 +262,5 @@ void cbExit(void) {
 }
 
 void pageMain(void) {
-	loopPage("迷宫问题", { { "创建迷宫",nullptr },{ "从文件导入迷宫",cbFromFile },{ "帮助",cbHelp },{ "退出",cbExit } });
+	loopPage("迷宫问题", { { "创建迷宫",cbCreateMaze },{ "从文件导入迷宫",cbFromFile },{ "帮助",cbHelp },{ "退出",cbExit } });
 }

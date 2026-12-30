@@ -15,3 +15,4 @@ void setCLICursor(int row, int col);
 void initCLI(void);
 
 void clearCLI(void);
+void flushCLIOutput(void);

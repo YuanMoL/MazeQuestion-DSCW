@@ -113,3 +113,7 @@ void clearCLI(void) {
 	FillConsoleOutputAttribute(hStd, info.wAttributes, size, { 0, 0 }, &written);
 	SetConsoleCursorPosition(hStd, { 0, 0 });
 }
+
+void flushCLIOutput(void) {
+	FlushConsoleInputBuffer(hStd);
+}
