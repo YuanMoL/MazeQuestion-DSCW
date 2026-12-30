@@ -43,16 +43,17 @@ void cbFromFile(void) {
 	if (file) {
 		std::cout << "读取中...\n";
 
-		// 读取通路检查没写
+		bool ctn = true;
 
 		int m, n;
 		if (!(file >> m >> n)) {
 			std::cout << "输入文件第 1 行格式错误！必须为两个整数！\n";
+			ctn = false;
 		}
 
 		RegularMaze maze(m, n);
 		char c;
-		bool nor = true;
+		bool nor = ctn;
 		for (int i = 0; i < m && nor; ++i)
 			for (int j = 0; j < n && nor; ++j)
 				if (file >> c) {
@@ -61,30 +62,42 @@ void cbFromFile(void) {
 					else {
 						nor = false;
 						std::cout << "迷宫地图出现不符合规范的写法！\n";
+						ctn = false;
 					}
 				}
 				else {
 					std::cout << "迷宫地图缺失！\n";
+					ctn = false;
 				}
 
-		int by, bx, ey, ex;
-		if (file >> by >> bx >> ey >> ex) {
-			// 还要进行值检查
+		Point pBeg, pEnd;
+		if (ctn) {
+			if (file >> pBeg.y >> pBeg.x >> pEnd.y >> pEnd.x) {
+				if (!pBeg.between(-1, m, -1, n)) {
+					std::cout << "起点、终点坐标值超出迷宫！\n";
+					ctn = false;
+				}
+			}
 		}
 		else std::cout << "输入文件第 " << 2 + m << " 行格式错误！必须为四个整数！\n";
 		file.close();
-		file.open("answer.out", std::ios::out);
+		
+		if (ctn) {
+			file.open("answer.out", std::ios::out);
 
-		std::vector<Point> path = maze.findPath({ by,bx }, { ey,ex }, regularAstar_pf);
-		if (path.size()) {
-			file << path.size() - 1;
-			// 没写完
+			std::vector<Point> path = maze.findPath(pBeg, pEnd, regularAstar_pf);
+			if (path.size()) {
+				file << path.size() - 1 << '\n';
+				file << "(" << path[0].y << "," << path[0].x << ")";
+				for (int i = 1; i < path.size(); ++i)
+					file << " -> " << "(" << path[i].y << "," << path[i].x << ")";
+			}
+			else {
+				file << 0;
+			}
+			std::cout << "结果已输出到程序目录下的 answer.out！\n";
+			file.close();
 		}
-		else {
-			file << 0;
-		}
-		std::cout << "结果已输出到程序目录下的 answer.out！\n";
-		file.close();
 	}
 	else std::cout << "文件打开失败！\n";
 	

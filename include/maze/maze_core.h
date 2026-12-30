@@ -13,6 +13,8 @@ struct Point {
 	Point operator-(const Point& right) const;
 
 	bool operator==(const Point& right) const;
+
+	bool between(int top, int bottom, int left, int right);
 };
 
 //  地图 RAII 类
